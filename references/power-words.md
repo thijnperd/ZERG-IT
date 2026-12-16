@@ -38,15 +38,18 @@ Use this reference to replace outdated prompting crutches with wording that meas
 
 ---
 
-## 3. Complete xQc Zerg Spellbook (29 Commands)
+## 3. Complete xQc Zerg Spellbook (30 Commands)
+
+**Source note:** several spells are community-coined triggers rather than verified xQc quotes. See [../docs/xqc-prompting-research.md](../docs/xqc-prompting-research.md) for the verified-quote and fan-convention split. `overcooking` is xQc's confirmed warning about too much scope or PC load and never means max deploy.
 
 | User Says | Mode / Meaning | Deterministic Orchestrator Action |
 |---|---|---|
 | `"zerg it"` / `"zerg"` / `"zerging"` / `"mass distributed"` / `"dank amount of sub-agents"` / `"200 agents"` / `"10x the efforts"` | 10x Coordinated Swarm | Translate slop -> analyze intensity -> size one normal swarm (B workers) -> launch 10 groups × B workers with cross-checks and real handoffs -> tally actual returned worker IDs and report shortfalls honestly |
+| `"superzerg"` / `"superzerging"` / `"max zerg"` / `"zerg it to the max"` | Superzerg Max Deploy | Highest supported effort + widest coordinated wave the user/host hard cap allows; fill every allowed worker slot, keep lead in zero slots, queue overflow, refill as workers finish, keep heavy local processes safely ramped, and report requested vs. admitted vs. delivered (plus `superzerg incomplete` shortfalls) |
 | `"swarm it"` / `"swarm this"` | Parallel Swarm | Split into independent slices with 1 owner per file (or worktrees) and fan out in one wave |
 | `"swarm everything"` / `"ultra mode"` | Session Standing Order | Keep parallel swarming active for every non-trivial follow-up until explicitly turned off |
 | `"token smashing"` / `"not pinching pennies"` | Cost-Last Throughput | Prioritize speed, coverage, and parallel variants within safe local compute limits |
-| `"supercook"` / `"mega cook"` / `"super overload"` | Max Safe Throughput | More smaller slices + competing variants + deep automated/visual QA; ramp heavy local processes (2–4 start) to avoid PC crash |
+| `"supercook"` / `"mega cook"` / `"super overload"` | Max Safe Throughput | More smaller slices + competing variants + deep automated/visual QA; ramp heavy local processes (2–4 start) to avoid PC crash. Use `superzerg` when maximum agent deployment is requested |
 | `"no workarounds"` / `"it has to just work"` | Zero-Stub Root Lock | Forbid silent hacks, mocks, or downgraded shortcuts; deliver real root implementation or report exact blocker |
 | `"go to war"` / `"blind bake-off"` | Competing Variants | Identical brief to 2–5+ isolated workers; display `Variant A..N` hiding author/model until verdict |
 | `"hallucinate"` / `"hallucinate it"` | Creative Direction | Take creative latitude on the active task; invent a meaningful addition, keep facts and requirements grounded, integrate and test it, and distinguish your choices from the brief |

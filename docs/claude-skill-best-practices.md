@@ -75,6 +75,12 @@ Research notes from primary sources: the Agent Skills specification, official An
 - Added the deterministic `scripts/tally.py` helper for honest swarm counts, plus unit tests and trigger/eval cases for the new modes.
 - Added optional `AGENTS.md`, `CLAUDE.md`, and `agents/openai.yaml` routing/presentation files while keeping the core skill portable.
 
+### Update for 1.2.0 (December 16, 2026)
+
+- Added the cap-safe **Superzerging** max-deploy trigger (`superzerg`, `superzerging`, `max zerg`, `zerg it to the max`) with details kept in [../references/superzerg.md](../references/superzerg.md) to preserve progressive disclosure.
+- Added cited xQc research in [xqc-prompting-research.md](xqc-prompting-research.md) and labeled verified quotes versus community-coined spells.
+- Kept `overcooking` as a scope-bloat warning based on the verified stream usage.
+
 ## Limits of this research
 
 - No normative maximum ZIP or total skill-directory size was found in the Agent Skills specification; hosts impose their own upload limits.

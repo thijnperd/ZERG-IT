@@ -11,17 +11,17 @@
 
 Instead of shipping six fragmented skills or multiplying ambiguous prompts across dozens of colliding workers, **ZERG IT** puts three tightly coupled modes inside one portable `SKILL.md`:
 
-1. **Mode A — Zerg Swarm Orchestrator:** Translates raw voice or text intent into bounded worker contracts, sizes one normal swarm, scales it to **10 coordinated groups × normal swarm size**, fans out across parallel sub-agents or Git worktrees, runs blind head-to-head bake-offs (`"go to war"`), captures narrated playtests silently (`"spawn me in"`), tallies actual returned worker IDs, and merges serially behind real verification proof.
+1. **Mode A — Zerg Swarm Orchestrator:** Translates raw voice or text intent into bounded worker contracts, sizes one normal swarm, scales it to **10 coordinated groups × normal swarm size**, supports a **Superzerg max-deploy tier** inside the user's and host's hard caps, fans out across parallel sub-agents or Git worktrees, runs blind head-to-head bake-offs (`"go to war"`), captures narrated playtests silently (`"spawn me in"`), tallies actual returned worker IDs, and merges serially behind real verification proof.
 2. **Mode B — Prompt Master 2026:** Rewrites, audits, decompiles, or creates load-bearing prompts for 35+ December 2026 models and tools (`Claude Fable 5.2`, `Opus 5.5`, `GPT-6.3 Astra`, `Codex`, `Gemini 4 Neon`, `Grok 4.7`, `Nano Banana 3`, `Sora 2`, `UE5`, `Roblox`, `Blender`) using PAC2026 attention architecture and modern non-deprecated API rules.
 3. **Mode C — Hallucinate Creative Direction:** Triggered by `hallucinate` or `hallucinate it`. Invents a meaningful addition beyond a loose brief, integrates and tests it in the real flow, and keeps facts, sources, tests, and user requirements grounded in evidence.
 
 ---
 
-## Origin Story: StarCraft to "Rage Coding" (December 8–13, 2026)
+## Origin Story: StarCraft to "Rage Coding" (December 8–16, 2026)
 
 - **StarCraft Roots:** In *StarCraft*, the Zerg overwhelm opponents with relentless waves of cheap, fast, specialized units rather than waiting on a single heavy unit.
 - **December 8, 2026 ("Rage Coding"):** With zero prior coding or Git experience, streamer Félix **"xQc"** Lengyel began building games in Roblox (*Rot Run*) and Unreal Engine 5 live on stream by talking into a microphone at Claude Code and OpenAI Codex.
-- **Engineering Discipline Meets Stream Chaos:** OpenAI Codex lead **Thibault Sottiaux (Tibo)** walked xQc through configuring up to **128 persistent sub-agents** (`"don't try this at home"`), while AI educator **Lauren "Potto" Tan** introduced core game-dev guardrails: lock core gameplay before visual polish (*"bones first"*), and use exact technical vocabulary (`"global illumination"`) instead of loose vibes.
+- **Engineering Discipline Meets Stream Chaos:** OpenAI Codex lead **Thibault Sottiaux (Tibo)** walked xQc through a **128-subagent + Persistent-mode setup** (`"don't try this at home"`), while software engineer **Lauren "Poteto" (Potto) Tan** introduced core game-dev guardrails: lock core gameplay before visual polish (paraphrased by the community as *"bones first"*), and use exact technical vocabulary (`"global illumination"`) instead of loose vibes.
 - **December 13, 2026 ("Zerg it"):** Deciding `"swarm"` was already yesterday's buzzword, xQc coined **`"Zerg it"`** — swarming times 10, maximum parallelism, blind bake-offs between competing runs, and *"token smashing"* speed.
 - **Why Zerging Needs a Translator:** Throwing 128 agents at `"I want a New York rat"` just produces 128 chubby pet mice editing the same file at once. **ZERG IT** solves both failure modes: it runs **Slop-to-Spec Translation** before Wave 1, enforces **1 owner per file / Git worktrees**, ramps heavy local processes safely (2–4 start), and merges serially behind verified proof.
 
@@ -38,7 +38,7 @@ flowchart LR
     HC --> OUT2["One Tested Addition + Clue + How to Try"]
     G -->|"Zerg Swarm or Bake-Off"| S1["Stage 1: Ingest Slop + Survive First"]
     S1 --> S2["Stage 2: Refine & Rebuild (6-Part Spec)"]
-    S2 --> S3["Stage 3: Analyze Intensity (Solo / Swarm / Zerg / Supercook / Bake-Off)"]
+    S2 --> S3["Stage 3: Analyze Intensity (Solo / Swarm / Zerg / Superzerg / Supercook / Bake-Off)"]
     S3 -->|"Parallel Wave (PAC2026 Briefs)"| S4["Stage 4: Deploy Disjoint Swarms"]
     S4 --> S5["Stage 5: Execute, Serial Merge & Proof"]
 ```
@@ -141,11 +141,22 @@ My fishing game works. Nobody stays for a second cast. Hallucinate it. Keep the 
 
 `ZERG IT` Mode C uses project clues to invent a meaningful addition, builds and tests it inside the real flow, and reports the clue that inspired it. Facts, sources, and your requirements stay grounded. Use "ideas only" for a pitch without edits.
 
+### 7. Superzerging (Max Deploy Within the Hard Cap)
+
+```text
+superzerging: finish the leaderboard, daily rewards, shop UI, and tests.
+Use the max agents and coordinate them. Hard cap: 8 active workers total,
+read-only audits allowed, no new dependencies.
+```
+
+`ZERG IT` reads the explicit cap and host limits first, announces `superzerging: effort max, width 8/8 · queued Q`, fills every allowed worker slot at the highest supported effort, keeps the lead in zero worker slots, queues overflow, refills freed slots, and coordinates departments with cross-checks. It never raises or invents a cap, keeps heavy local processes separately ramped, and reports requested vs. admitted vs. delivered (using `superzerg incomplete` if cap-limited). `overcooking` stays a scope-bloat warning and does not trigger max deploy.
+
 ### Quick Spellbook
 
 | Spell | Action |
 |---|---|
 | `zerg it` / `zerg` / `zerging` / `mass distributed` / `dank amount of sub-agents` | Size one normal swarm -> launch 10 groups × B workers -> tally actual returns honestly |
+| `superzerg` / `superzerging` / `max zerg` / `zerg it to the max` | Deploy the max coordinated workers inside the user/host hard cap -> fill every allowed slot, queue/refill, report requested vs. admitted |
 | `swarm it` | Split into disjoint slices (1 owner per file) -> launch parallel wave |
 | `hallucinate` / `hallucinate it` | Invent a meaningful addition, keep evidence grounded, integrate and test it |
 | `swarm everything` | Standing order: swarm every non-trivial follow-up all session |
@@ -158,7 +169,7 @@ My fishing game works. Nobody stays for a second cast. Hallucinate it. Keep the 
 | `absolute cinema` / `garbage` | Freeze & breed winning variant / discard failed direction completely |
 | `never ...` / `hash that` | Broadcast permanent rule to all teams / revoke prior rule |
 
-See [references/power-words.md](references/power-words.md) for all 29 stream spells and modern December 2026 prompt phrasing.
+See [references/power-words.md](references/power-words.md) for all 30 stream spells and modern December 2026 prompt phrasing.
 
 ---
 
@@ -170,8 +181,8 @@ See [references/power-words.md](references/power-words.md) for all 29 stream spe
 | **OpenAI & Codex** | Early GPT-6 / GPT-5.6 | Full **GPT-6.3 Astra** (Dec 11, 2026): 1.05M API / 272K Codex defaults, breaking removal of `reasoning.mode: "pro"` and `service_tier: "ultrafast"`, **Persistent `∞` mode** gated by automated verification, native `input_audio` & `video_read` self-watch QA, `AGENTS.md` rule pruning, **GPT-6.2 Sol**, **GPT-6.1 Terra / OpenAI Skydive** (Dec 14) |
 | **Google Gemini** | Gemini 2.x / early 4 Argon | **Gemini 4 Neon / Hydrogen / Carbon / Live** & **Gemini 3.8 Flash**; explicit migration off **`gemini-4-argon` (deprecated Dec 15, 2026)**; `thinking_level` & sampling removal |
 | **xAI & Ecosystem** | Grok 4.6 | **Grok 4.7** (Sept 2026) & **4.6** (`prompt_cache_key`, Grok Build); **Nano Banana 3**, **Sora 2**, **PixVerse V7**, **Seedance 2.5**, **Lyria 4**, **Devin Outposts**, **UE5 / Roblox** roots & preview isolation |
-| **Templates & Patterns** | Templates A–N & Patterns 1–37 | Modernized A–N + **Template Z1–Z6** (Zerg Waves, Worker Briefs, Blind Bake-Offs, Playtest Ledger, Checkpoints, 10× Tally) + **Patterns #38–42** (file collisions, 128-agent meltdown, slop multiplication, phantom progress, panic deletes) |
-| **Swarm Coordination & Verification** | Generic subagent swarm notes | Explicit **10 groups × B workers = 10B distinct workers** math, lead in zero slots, cross-checked handoffs, deterministic `scripts/tally.py` counts, honest `10× swarm incomplete` reporting, and **Hallucinate** creative direction |
+| **Templates & Patterns** | Templates A–N & Patterns 1–37 | Modernized A–N + **Template Z1–Z7** (Zerg Waves, Worker Briefs, Blind Bake-Offs, Playtest Ledger, Checkpoints, 10× Tally, Superzerg Cap Report) + **Patterns #38–42** (file collisions, 128-agent meltdown, slop multiplication, phantom progress, panic deletes) |
+| **Swarm Coordination & Verification** | Generic subagent swarm notes | Explicit **10 groups × B workers = 10B distinct workers** math, lead in zero slots, cross-checked handoffs, deterministic `scripts/tally.py` counts, honest `10× swarm incomplete` reporting, **Superzerging** max deploy inside hard caps with admitted-vs-requested reporting, and **Hallucinate** creative direction |
 | **Skill Packaging** | Top-level `version:` key in `SKILL.md` | Pure **6-key `agentskills.io` open-standard frontmatter** (`name`, `description`, `license`, `compatibility`, `metadata`), optional local-only Python tally helper, Codex metadata (`agents/openai.yaml`), and direct routing files (`AGENTS.md`, `CLAUDE.md`) |
 
 ---
@@ -188,12 +199,14 @@ ZERG-IT/
 ├── assets/
 │   └── zerg-it-banner.png            # README hero banner
 ├── docs/
-│   └── claude-skill-best-practices.md # Cited research used for this update
+│   ├── claude-skill-best-practices.md # Cited research used for this update
+│   └── xqc-prompting-research.md      # Cited xQc prompts, speech style, reception & ecosystem research
 ├── references/                       # Progressive disclosure guides (1 level deep)
 │   ├── prompt-translator.md          # PAC2026, 9-dim extraction, 6-part Slop-to-Spec translator
 │   ├── model-routing-2026.md         # Dec 2026 rules for 35+ LLMs, IDEs, 3D, image & video tools
-│   ├── templates.md                  # Templates A–N (Dec 2026) + Template Z1–Z6
-│   ├── power-words.md                # High-leverage Dec 2026 wording, stop-doing list & 29 spells
+│   ├── templates.md                  # Templates A–N (Dec 2026) + Template Z1–Z7
+│   ├── power-words.md                # High-leverage Dec 2026 wording, stop-doing list & 30 spells
+│   ├── superzerg.md                  # Cap-safe max-deploy protocol for superzerg/superzerging
 │   └── patterns.md                   # 42 credit-killing and swarm-killing patterns
 ├── scripts/
 │   └── tally.py                      # Local-only deterministic worker-count helper
@@ -202,6 +215,7 @@ ZERG-IT/
 └── evals/                            # Positive trigger & negative non-trigger test cases
     ├── zerg-feature-wave/
     ├── zerg-coordinated-ten-x/
+    ├── superzerg-max-deploy/
     ├── zerg-blind-bakeoff/
     ├── zerg-slop-translator/
     ├── zerg-xqc-voice-slop/
@@ -217,6 +231,7 @@ ZERG-IT/
 ## Acknowledgements & License
 
 - **MIT License** — see [LICENSE](LICENSE).
-- Inspired by Félix **"xQc"** Lengyel's December 2026 AI vibecoding streams, OpenAI Codex lead Thibault Sottiaux's sub-agent swarming sessions, and Lauren **"Potto"** Tan's game-engineering guidance.
+- Inspired by Félix **"xQc"** Lengyel's December 2026 AI vibecoding streams, OpenAI Codex lead Thibault Sottiaux's sub-agent swarming sessions, and software engineer Lauren **"Poteto" (Potto)** Tan's game-engineering guidance.
+- Cited research on xQc's prompt corpus, speaking style, reception, community skills, and the Superzerging design is in [docs/xqc-prompting-research.md](docs/xqc-prompting-research.md).
 - Incorporates and upgrades prompt engineering architecture, diagnostic patterns, and templates adapted from [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) (MIT License, Copyright (c) 2026 Nidhin Joseph Nelson).
 - Incorporates swarm coordination and tally mechanics, creative-direction workflow, and optional host metadata adapted from [sennett-lau/xqc-skills](https://github.com/sennett-lau/xqc-skills) (MIT License, Copyright (c) 2026 sennett-lau).

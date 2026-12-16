@@ -18,7 +18,7 @@ Select silently in Mode B or Mode A — never leak internal framework names to t
 | **L** | Prompt Decompiler | Breaking down, adapting, simplifying, or splitting existing prompts |
 | **M** | Current Claude Task Brief | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Claude Code |
 | **N** | OpenAI / Codex Task Brief | GPT-6.3 Astra, 6.2 Sol, Codex Persistent `/goal`, Skydive, Self-Audit |
-| **Z** | Zerg Wave & Bake-Off Arena | Multi-agent swarms (Z1–Z6): waves, worker briefs, blind bake-offs, playtest, checkpoints, 10× tally |
+| **Z** | Zerg Wave & Bake-Off Arena | Multi-agent swarms (Z1–Z7): waves, worker briefs, blind bake-offs, playtest, checkpoints, 10× tally, superzerg max deploy |
 
 ---
 
@@ -354,4 +354,23 @@ Reply with a verdict per variant: `KEEP & BREED` ("absolute cinema") | `TWEAK (<
 - **Tally command:** `python3 scripts/tally.py B --checked <ids...> --pending <ids...>`
 - **Tally output:** `X/10 groups · Y/10B workers delivered · 10× swarm complete | incomplete`
 - **Shortfall / Limits:** [user or host limits, unfilled slots, reason if incomplete]
+```
+
+### Z7 — Superzerg Max Deploy Plan & Cap Report
+```markdown
+## Superzerg Plan — [Task Name]
+- **Hard cap:** [explicit user cap first] · **Observed host limits:** [max concurrent workers / total starts / budget / limits]
+- **Effort:** [highest supported effort and strongest available orchestrator/worker models allowed]
+- **Target:** [requested width] · **Admitted:** [N/cap workers] · **Queued:** [Q groups waiting]
+- **Heavy local process cap:** [2–4 start, ramp 1–2 with CPU/RAM/disk checks]
+- **Launch line:** `superzerging: effort max, width N/cap · queued Q · heavy H/limit`
+
+| Department / Group | Distinct Objective | Worker Roles | Owned Paths / Worktree | Status | Returned Host IDs |
+|---|---|---|---|---|---|
+| [Dept 1] | [Objective] | [Roles] | `[path]` | RUNNING | [IDs] |
+| [Dept 2] | [Objective] | [Roles] | `[path]` | QUEUED | [IDs] |
+
+- **Tally:** [host receipts or `python3 scripts/tally.py B --checked ...` when 10-group math applies] -> [requested / admitted / delivered, active, queued]
+- **Exclusions:** [lead, failures, duplicates, retries, unfilled slots not counted]
+- **Shortfall / Notes:** [`superzerg incomplete` with reason if cap-limited; never raise a cap silently]
 ```

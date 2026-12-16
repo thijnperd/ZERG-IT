@@ -38,7 +38,7 @@ Use this reference to replace outdated prompting crutches with wording that meas
 
 ---
 
-## 3. Complete xQc Zerg Spellbook (30 Commands)
+## 3. Complete xQc Zerg Spellbook (36 Commands)
 
 **Source note:** several spells are community-coined triggers rather than verified xQc quotes. See [../docs/xqc-prompting-research.md](../docs/xqc-prompting-research.md) for the verified-quote and fan-convention split. `overcooking` is xQc's confirmed warning about too much scope or PC load and never means max deploy.
 
@@ -47,11 +47,15 @@ Use this reference to replace outdated prompting crutches with wording that meas
 | `"zerg it"` / `"zerg"` / `"zerging"` / `"mass distributed"` / `"dank amount of sub-agents"` / `"200 agents"` / `"10x the efforts"` | 10x Coordinated Swarm | Translate slop -> analyze intensity -> size one normal swarm (B workers) -> launch 10 groups × B workers with cross-checks and real handoffs -> tally actual returned worker IDs and report shortfalls honestly |
 | `"superzerg"` / `"superzerging"` / `"max zerg"` / `"zerg it to the max"` | Superzerg Max Deploy | Highest supported effort + widest coordinated wave the user/host hard cap allows; fill every allowed worker slot, keep lead in zero slots, queue overflow, refill as workers finish, keep heavy local processes safely ramped, and report requested vs. admitted vs. delivered (plus `superzerg incomplete` shortfalls) |
 | `"swarm it"` / `"swarm this"` | Parallel Swarm | Split into independent slices with 1 owner per file (or worktrees) and fan out in one wave |
+| `"swarm it harder"` / `"keep swarming"` | Scale Up | Increase useful parallel coverage within existing caps; unblock stalled work, get a second set of eyes on failing cases, and keep current model/effort unless the user names a change |
 | `"swarm everything"` / `"ultra mode"` | Session Standing Order | Keep parallel swarming active for every non-trivial follow-up until explicitly turned off |
 | `"token smashing"` / `"not pinching pennies"` | Cost-Last Throughput | Prioritize speed, coverage, and parallel variants within safe local compute limits |
-| `"supercook"` / `"mega cook"` / `"super overload"` | Max Safe Throughput | More smaller slices + competing variants + deep automated/visual QA; ramp heavy local processes (2–4 start) to avoid PC crash. Use `superzerg` when maximum agent deployment is requested |
+| `"supercook"` / `"mega cook"` / `"giga cook"` / `"super mega ultra cook"` / `"super overload"` | Max Safe Throughput | More smaller slices + competing variants + deep automated/visual QA; ramp heavy local processes (2–4 start, 1 if tight) to avoid PC crash. Use `superzerg` when maximum agent deployment is requested |
+| `"astra'd"` / `"astrid"` | Model Route | Route the named part (or active task) to GPT-6.3 Astra through an authorized path; never silently substitute another model; if unavailable, say so and give a short Astra handoff |
 | `"no workarounds"` / `"it has to just work"` | Zero-Stub Root Lock | Forbid silent hacks, mocks, or downgraded shortcuts; deliver real root implementation or report exact blocker |
+| `"show proof"` / `"prove it"` / `"make no mistakes"` | Proof Check | Run the cheapest credible check for the observable outcome; report receipts and exact gaps; proof may refer to the last run; never promise perfection |
 | `"go to war"` / `"blind bake-off"` | Competing Variants | Identical brief to 2–5+ isolated workers; display `Variant A..N` hiding author/model until verdict |
+| `"good cop bad cop"` | Review Loop | Line up numbered variants in the real app on a separate test area; record keep/tweak/redo/kill or perma-ban verdicts (latest wins); freeze and breed winners, redo failures from a new direction, and turn repeated notes into global rules |
 | `"hallucinate"` / `"hallucinate it"` | Creative Direction | Take creative latitude on the active task; invent a meaningful addition, keep facts and requirements grounded, integrate and test it, and distinguish your choices from the brief |
 | `"variants"` / `"give me options"` | Breadth Exploration | Return numbered visual/design options grouped cleanly so user can judge in one word |
 | `"let me cook"` | Dictation Capture | Listen and capture the full stream-of-consciousness idea before decomposing or editing |
@@ -60,7 +64,7 @@ Use this reference to replace outdated prompting crutches with wording that meas
 | `"rotify"` | Minimum Viable Loop | Strip concept down to the smallest playable/runnable core loop; defer extras to a `Later` list |
 | `"bones first"` / `"mudding"` / `"simple, simple"` | Structure Before Polish | Lock map layout, core mechanics, base meshes, and data contracts before shaders, skins, or polish |
 | `"stop thinking and start doing"` | Anti-Paralysis | Skip long commentary; translate sensible defaults, launch Wave 1, and ship a tangible artifact |
-| `"overcooking"` | Scope Bloat Warning | Cut unrequested features, abstractions, and polish immediately; return to the core loop |
+| `"overcooking"` / `"forget about that"` / `"i overcooked"` | Scope Bloat / Partial Cancel | Cut unrequested features and polish immediately; when the user walks back a specific part, cancel only that part across all affected workers and keep the original goal and unaffected work |
 | `"undercooked"` | Quality Rejection | Do not band-aid patch; replace with a clean redo addressing the root gap |
 | `"spawn me in"` / `"I'm going to narrate"` | Narrated Playtest Loop | Confirm user is on the **latest merged build**, stay silent while logging numbered tickets, fix root causes |
 | `"that's a problem"` | Immediate Defect Capture | Flag the defect on the spot, diagnose root cause with file/visual evidence, and route targeted fix |
@@ -68,6 +72,8 @@ Use this reference to replace outdated prompting crutches with wording that meas
 | `"checkpoint"` | Sync & Stabilize | Let active slices finish -> hold -> merge serially -> run checks -> commit -> show showroom |
 | `"tell everyone to hold"` | Soft Pause | Finish current atomic step, then pause safely without discarding in-flight work |
 | `"freeze"` | Stabilization Mode | Halt all new features; allow only bug fixes and regression verification |
+| `"pause"` / `"pause it"` / `"PAUSE IT"` | Hard Halt | Start nothing new; stop every worker the host's way, verify stops, mark the board PAUSED, and show it; resume only on explicit order after a fresh cap/baseline check |
+| `"repopulate"` | Refill & Sync | Sync stalled or outdated workers to the latest state, give open work, fill free seats up to the cap, and report who had stalled and why |
 | `"make that a priority"` | Queue Reorder | Move the named ticket to the front of every affected department's queue |
 | `"positive feedback alert"` | Canonical Lock | Freeze the praised item/pattern untouched and notify the owning team |
 | `"absolute cinema"` | Winner Promotion | Lock winning variant, record why it won, and breed next wave of variations from it |

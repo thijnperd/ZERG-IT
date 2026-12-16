@@ -18,7 +18,7 @@ Select silently in Mode B or Mode A — never leak internal framework names to t
 | **L** | Prompt Decompiler | Breaking down, adapting, simplifying, or splitting existing prompts |
 | **M** | Current Claude Task Brief | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Claude Code |
 | **N** | OpenAI / Codex Task Brief | GPT-6.3 Astra, 6.2 Sol, Codex Persistent `/goal`, Skydive, Self-Audit |
-| **Z** | Zerg Wave & Bake-Off Arena | Multi-agent swarms (Z1–Z7): waves, worker briefs, blind bake-offs, playtest, checkpoints, 10× tally, superzerg max deploy |
+| **Z** | Zerg Wave & Bake-Off Arena | Multi-agent swarms (Z1–Z8): waves, worker briefs, blind bake-offs, playtest, checkpoints, 10× tally, superzerg max deploy, persistent state/handoff |
 
 ---
 
@@ -299,6 +299,7 @@ OWNED PATHS: [Exact files/dirs or isolated worktree branch]
 DO NOT TOUCH: [Everything outside owned paths, shared interfaces unless listed, configs, secrets]
 CONTEXT & MEMORY: [Stack, locked APIs, design tokens, prior failures, negative exclusions]
 WORK ORDER: [Specific task using exact technical vocabulary]
+NO RECURSION: Do not spawn sub-agents or re-zerg; return findings to the lead.
 FINISHING RULE: Resolve ordinary tool/lint/build obstacles inside your scope without stopping early. Do NOT delete unlisted files or modify other teams' paths.
 DONE WHEN: [Binary command, test, build, or fixed-angle capture check]
 REPORT: Return status (DONE | ISSUES | BLOCKED), exact modified paths, and raw verification proof.
@@ -315,7 +316,7 @@ Brief given identically to all contenders: [1-line brief + acceptance criteria]
 | **Variant B** | [Neutral description — hide model/worker] | [Pass/Fail metrics] | `[path]` |
 | **Variant C** | [Neutral description — hide model/worker] | [Pass/Fail metrics] | `[path]` |
 
-Reply with a verdict per variant: `KEEP & BREED` ("absolute cinema") | `TWEAK (<delta>)` | `REDO` ("garbage") | `PERMA-BAN (<rule>)`.
+Reply with a verdict per variant: `KEEP & BREED` ("absolute cinema") | `TWEAK (<delta>)` | `REDO` ("garbage", new direction) | `KILL` | `PERMA-BAN (<rule>)`. The latest verdict wins; turn repeated notes into global rules and re-check in-flight work when the bar moves.
 ```
 
 ### Z4 — Narrated Playtest Fix Ledger ("Spawn Me In")
@@ -324,6 +325,8 @@ Reply with a verdict per variant: `KEEP & BREED` ("absolute cinema") | `TWEAK (<
 | # | User Narration (Verbatim) | Type | Root Cause | Assigned Dept | Priority |
 |---|---|---|---|---|---|
 | 1 | "[exact words]" | bug / balance / feel / request / revert | [diagnosed cause, not symptom] | [dept] | P0 / P1 |
+
+- **Handback:** [fresh build path; fixed / not fixed / waiting by ticket number; save isolation]
 ```
 
 ### Z5 — Serial Checkpoint & Showroom Summary
@@ -344,6 +347,7 @@ Reply with a verdict per variant: `KEEP & BREED` ("absolute cinema") | `TWEAK (<
 - **Normal swarm size (B):** [stated or derived team size; at least 2 distinct workers]
 - **Target:** 10 groups × B workers = 10B distinct workers (lead = 0 worker slots)
 - **Trigger Handling:** [zerg / zerging as task instruction or follow-up; repeat triggers keep the original target]
+- **Envelope:** active cap [C] · total starts [S] · max waves [W] · heavy local limit [H] · stop condition [binary check]
 
 | Group | Distinct Objective | Worker Roles | Owned Paths / Worktree | Status | Returned Host IDs |
 |---|---|---|---|---|---|
@@ -351,8 +355,10 @@ Reply with a verdict per variant: `KEEP & BREED` ("absolute cinema") | `TWEAK (<
 | ... | ... | ... | ... | ... | ... |
 | 10 | [Objective 10] | [Role A + Role B + Role C] | `[path]` | WAITING | [IDs] |
 
+- **Plan preview:** `python3 scripts/swarm_plan.py zerg --baseline B --cap C --max-starts S`
 - **Tally command:** `python3 scripts/tally.py B --checked <ids...> --pending <ids...>`
 - **Tally output:** `X/10 groups · Y/10B workers delivered · 10× swarm complete | incomplete`
+- **Statuses:** RUNNING | QUEUED | THROTTLED | DONE | FAILED | UNKNOWN
 - **Shortfall / Limits:** [user or host limits, unfilled slots, reason if incomplete]
 ```
 
@@ -362,8 +368,9 @@ Reply with a verdict per variant: `KEEP & BREED` ("absolute cinema") | `TWEAK (<
 - **Hard cap:** [explicit user cap first] · **Observed host limits:** [max concurrent workers / total starts / budget / limits]
 - **Effort:** [highest supported effort and strongest available orchestrator/worker models allowed]
 - **Target:** [requested width] · **Admitted:** [N/cap workers] · **Queued:** [Q groups waiting]
-- **Heavy local process cap:** [2–4 start, ramp 1–2 with CPU/RAM/disk checks]
+- **Heavy local process cap:** [2–4 start, or 1 if tight; ramp 1–2 with CPU/RAM/disk checks]
 - **Launch line:** `superzerging: effort max, width N/cap · queued Q · heavy H/limit`
+- **Plan preview:** `python3 scripts/swarm_plan.py superzerg --groups G --roles R --cap N --max-starts S`
 
 | Department / Group | Distinct Objective | Worker Roles | Owned Paths / Worktree | Status | Returned Host IDs |
 |---|---|---|---|---|---|
@@ -373,4 +380,31 @@ Reply with a verdict per variant: `KEEP & BREED` ("absolute cinema") | `TWEAK (<
 - **Tally:** [host receipts or `python3 scripts/tally.py B --checked ...` when 10-group math applies] -> [requested / admitted / delivered, active, queued]
 - **Exclusions:** [lead, failures, duplicates, retries, unfilled slots not counted]
 - **Shortfall / Notes:** [`superzerg incomplete` with reason if cap-limited; never raise a cap silently]
+- **Statuses:** RUNNING | QUEUED | THROTTLED | PAUSED | DONE | FAILED | UNKNOWN
 ```
+
+### Z8 — Persistent `.swarm/` Board, Ledger & Handoff
+```markdown
+# .swarm/BOARD.md
+- Mode: [swarm | zerg | superzerg] · Active cap: [N or unknown] · Total starts: [S]
+- Envelope: [groups × roles = target; waves; heavy limit; spend/time; stop condition]
+
+| ID | Department / Role | Owned Paths / Worktree | Status | Host Worker ID | Last Evidence |
+|---|---|---|---|---|---|
+| 1 | [role] | `[path]` | RUNNING | [id] | [check/artifact] |
+| 2 | [role] | `[path]` | QUEUED | - | - |
+
+# .swarm/LEDGER.md
+| Wave | Width | Effort | Spend (if observable) | Shipped + Proof | Benched / Gaps | Cap Change |
+|---|---|---|---|---|---|---|
+| 1 | [N/cap] | [effort] | [amount or unknown] | [artifact + test] | [none or shortfall] | [none] |
+
+# .swarm/HANDOFF.md
+- Goal: [one line] · Revision: [commit/tag/branch]
+- Constraints & user corrections: [locked notes]
+- Changed paths: [paths] · Active assignments: [owner + workers]
+- Checks already run: [command + result] · Next steps: [ordered list]
+- Active spells / code words: [list]
+```
+
+Keep these files free of secrets and private transcripts. Use them when writable; keep them uncommitted unless the user asks to commit them.

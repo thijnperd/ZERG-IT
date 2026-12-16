@@ -9,7 +9,8 @@ Triggered by `superzerg`, `superzerging`, `max zerg`, `zerg it to the max`, or a
 - Use any explicit user cap first: maximum active workers, maximum total starts, time, spend, or model limits.
 - Inspect host limits next: sub-agent/team capacity, concurrency cap, total task budget, tool availability. Measure CPU, memory, and disk headroom before heavy local work.
 - `superzerging` means **saturate the allowed cap and use the highest supported effort**, not a literal ×100 headcount. Never invent a cap, never exceed a user or host limit, and never silently raise a cap.
-- If capacity is unknown or unobservable, ramp in safe steps and report the lower observed ceiling. Say `unknown` instead of inventing a peak number.
+- If capacity is unknown or unobservable, fall back to 3 active light workers, ramp to 6 only while healthy, and report the lower observed ceiling. Label missing counters `unknown`, cap-limited runs `throttled`, and waiting work `queued`; say `unknown` instead of inventing a peak number.
+- Before launch, declare the full finite envelope (cap, total starts, waves, local heavy limit, spend/time constraints, stop condition). Use [swarm-state.md](swarm-state.md) and run `python3 scripts/swarm_plan.py superzerg --groups G --roles R --cap N` for a zero-token preview.
 
 ## 2. Use maximum effort safely
 
@@ -26,7 +27,7 @@ Triggered by `superzerg`, `superzerging`, `max zerg`, `zerg it to the max`, or a
 
 ## 4. Keep the machine alive
 
-- Heavy local processes (game engines, 3D renders, heavy builds, headless browsers) stay separately ramped: start at 2 to 4 concurrent instances, step up by 1 to 2 only while CPU/RAM/disk headroom holds, and step back immediately on lag or swapping. Superzerg expands agent width, not an abrupt local-process storm.
+- Heavy local processes (game engines, 3D renders, heavy builds, headless browsers) stay separately ramped: start at 2 to 4 concurrent instances (or 1 if memory is tight or each job saturates the host), step up by 1 to 2 only while CPU/RAM/disk headroom holds, and step back immediately on lag or swapping. Superzerg expands agent width, not an abrupt local-process storm.
 - If the machine chokes, follow xQc's attested recovery move: cut by half, lower the cap, finish useful work, and report the new ceiling. `freeze`, `pause`, `cut by half`, or `swarm less` overrides `superzerging`.
 
 ## 5. Report honestly

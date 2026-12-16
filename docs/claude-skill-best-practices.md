@@ -81,6 +81,13 @@ Research notes from primary sources: the Agent Skills specification, official An
 - Added cited xQc research in [xqc-prompting-research.md](xqc-prompting-research.md) and labeled verified quotes versus community-coined spells.
 - Kept `overcooking` as a scope-bloat warning based on the verified stream usage.
 
+### Update for 1.3.0 (December 16, 2026)
+
+- Kept the single-skill package layout after reviewing multi-skill splits: one name, one install path, and one trigger surface avoid breaking existing setups and reduce install friction.
+- Moved finite envelopes, status labels, `.swarm` state files, control moves, review loops, and model handoff into one one-level reference ([../references/swarm-state.md](../references/swarm-state.md)) so `SKILL.md` stays compact.
+- Added a local-only zero-token planner (`scripts/swarm_plan.py`) with unit tests, matching the progressive-disclosure advice to use tested scripts for deterministic work.
+- Updated the description with new trigger phrases while staying inside the 1,024-character limit, and added a publicity playbook ([publicity-playbook.md](publicity-playbook.md)) that keeps claims honest and sourced.
+
 ## Limits of this research
 
 - No normative maximum ZIP or total skill-directory size was found in the Agent Skills specification; hosts impose their own upload limits.

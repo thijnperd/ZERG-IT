@@ -1,6 +1,6 @@
-# 42 Credit-Killing and Swarm-Killing Patterns (December 2026)
+# 47 Credit-Killing and Swarm-Killing Patterns (December 2026)
 
-Scan every incoming prompt, pasted prompt, or swarm dispatch against these 42 failure patterns. Fix silently unless changing scope or intent.
+Scan every incoming prompt, pasted prompt, or swarm dispatch against these 47 failure patterns. Fix silently unless changing scope or intent.
 
 ---
 
@@ -73,7 +73,7 @@ Scan every incoming prompt, pasted prompt, or swarm dispatch against these 42 fa
 
 ---
 
-## Zerg Multi-Agent Swarm Patterns (38–42)
+## Zerg Multi-Agent Swarm Patterns (38–47)
 
 | # | Pattern | Failure Mode | Zerg Fix |
 |---|---|---|---|
@@ -82,3 +82,8 @@ Scan every incoming prompt, pasted prompt, or swarm dispatch against these 42 fa
 | 40 | **Multiplying a slop prompt** | Fanning an ambiguous voice prompt across 20 sub-agents generates 20 wrong implementations simultaneously | Always run the **6-Part Slop-to-Spec Translator** + negative exclusions before launching Wave 1 |
 | 41 | **Unverified "done" & stale playtests** | Workers claim success without proof ("Did he hallucinate?"), or user playtests an unmerged stale build | Demand raw proof (`DONE \| ISSUES \| BLOCKED` + test/screenshot/video QA) and merge a verified fresh build before `"spawn me in"` |
 | 42 | **Wrong-root / panic deletion** | Agent writes to wrong folder or deletes working game/project files after a failed live test | Confirm exact repo/`.uproject` root before Wave 1, commit a clean baseline first, and freeze all deletes behind item-by-item confirmation |
+| 43 | **Recursive zerg / child swarms** | Every worker spawns more workers and the cap explodes | Put `NO RECURSION` in every worker brief; only the lead expands; total start budget covers retries and replacements; repeat triggers keep the original target |
+| 44 | **Unbounded envelope / budget leak** | No active cap, start budget, wave limit, or stop condition; `zerg` or `max` is treated as unlimited | Set a finite envelope before dispatch; preview it with `scripts/swarm_plan.py`; never raise a cap silently; label `throttled` / `queued` / `unknown` |
+| 45 | **Lost run state / stale handoff** | Board and decisions live only in chat; context reset or model switch loses work | Persist `.swarm/BOARD.md`, `LEDGER.md`, and `HANDOFF.md`; successor reads the handoff and checks the revision before command |
+| 46 | **Unapplied review note / sycophancy** | A harsh note fixes one item only, or the worker argues/grovels and misses the pattern | Line up numbered variants; latest verdict wins; turn repeated notes into global rules; broadcast bans; re-check in-flight work when the bar moves |
+| 47 | **Silent stall / blind retry** | Lead blocks or goes quiet; worker stalls; retries burn budget without new evidence | Let small status asks jump the queue; send short proof updates; two dead waves mean stop widening and deepen; retry once with a sharper brief or report the gap |

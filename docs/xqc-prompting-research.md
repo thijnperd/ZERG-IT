@@ -118,13 +118,22 @@ The dominant view: **effective as an orchestration demonstration and mass-adopti
 | [Dewie3/xqc-swarm-mode](https://github.com/Dewie3/xqc-swarm-mode) | Conservative budget/host-agnostic design: requires explicit finite envelope; never treats "10x" as a literal conditional; reports requested vs admitted vs delivered. | GitHub |
 | [RUSS0718/zerging](https://github.com/RUSS0718/zerging) | Baseline 3 → 30 with waves; respects hard total/spend limits; never counts plans or retries; `plan.mjs` preview. | GitHub |
 
-## 7. Design decisions for ZERG IT 1.2.0
+## 7. Design decisions for ZERG IT 1.2.0 and 1.3.0
 
 1. **New top-tier trigger: `superzerg` / `superzerging` / `max zerg` / `zerg it to the max`.** It means **max deploy within the hard cap**: highest supported effort plus the widest coordinated wave the host and machine can safely run. It is not a literal ×100 multiplier and never raises the cap. See [references/superzerg.md](../references/superzerg.md).
 2. **Do not use `overcooking` for max deploy.** Research confirms xQc uses "overcooking" as a warning about too much scope or PC load, so the existing scope-bloat meaning stays.
 3. **Keep verified and community spells clearly labeled.** [references/power-words.md](../references/power-words.md) now notes that some spells are community-coined triggers, with a pointer to this research file.
 4. **Borrow the safest patterns from community skills:** zero worker slots for the lead, real host IDs and honest shortfall reporting, explicit caps, queue overflow and refill slots, heavy local processes ramped separately, and departments with one clear objective each.
 5. **Keep xQc's actual strengths:** goal-first imperative commands, short reusable spells, "show proof", "make no mistakes", and the "let it cook" / "cut by half" recovery vocabulary.
+6. **1.3.0 in-place ecosystem upgrade (December 16, 2026):** Instead of splitting into competing skills, ZERG IT absorbed the strongest mechanics from the inspected community projects while keeping one install and one trigger surface:
+   - From [sennett-lau/xqc-skills](https://github.com/sennett-lau/xqc-skills): keep the 10× math, zero-slot lead, real host-ID reconciliation, and explicit shortfalls.
+   - From [malonehedges/XQC-SWARM](https://github.com/malonehedges/XQC-SWARM) and [rpinho/rstack](https://github.com/rpinho/rstack): the spellcaster contract (commands, not roleplay), `Astra'd` / `Astrid` model routing, partial cancellation (`forget about that` / `I overcooked`), proof updates, and model handoff.
+   - From [lucifertrj/xqcstack](https://github.com/lucifertrj/xqcstack): Good Cop Bad Cop review rules (numbered variants, quick verdicts, winner breeding, rule generalization), narration handback details, and safe max-throughput ramp.
+   - From [haoranlustat/swarm-harness-xqc](https://github.com/haoranlustat/swarm-harness-xqc): finite cap discipline, persistent `.swarm/BOARD.md`, `LEDGER.md`, and `HANDOFF.md`, pause/resume, `repopulate`, and "two dead waves means stop widening and deepen".
+   - From [Dewie3/xqc-swarm-mode](https://github.com/Dewie3/xqc-swarm-mode): explicit finite envelopes, no child swarms, current-user-only authority, source/read-only discipline, and `throttled` / `queued` / `unknown` labels.
+   - From [RUSS0718/zerging](https://github.com/RUSS0718/zerging): baseline 3 → 30 clarity, no recursion, hard start/spend limits, and a zero-token plan preview (`scripts/swarm_plan.py` is our local Python version).
+   - Added `good cop bad cop`, `swarm it harder`, `repopulate`, `astra'd`, `show proof`, and `pause` to the spellbook, bringing it to 36 commands. New patterns #43–47 and Template Z8 cover recursion, envelopes, lost state, review notes, and stalls.
+   - The one-skill decision and launch plan are recorded in [publicity-playbook.md](publicity-playbook.md).
 
 ## 8. Open questions / limits of this research
 

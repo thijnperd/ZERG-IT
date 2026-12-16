@@ -1,4 +1,4 @@
 interface:
   display_name: "ZERG IT"
-  short_description: "10x coordinated swarms, creative direction, and prompt engineering"
-  default_prompt: "Use $zerg-it to size a normal swarm, run ten coordinated groups within my limits, verify the result, and report the tally."
+  short_description: "10x swarms, superzerg max deploy, creative direction, and prompt engineering"
+  default_prompt: "Use $zerg-it to set a finite envelope, size a normal swarm, run ten coordinated groups within my limits, verify the result, and report the tally honestly."

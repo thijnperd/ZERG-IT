@@ -86,18 +86,14 @@ These quotes are taken from public streams and posts. Dates, clip links, and con
 ## Architecture
 
 ```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 35, "padding": 8}}}%%
 flowchart TD
     U["Prompt, voice slop, or spell"] --> R{"Mode Router"}
     R -->|"Prompt work"| B["Mode B: Prompt Master 2026"]
     R -->|"Creative add"| C["Mode C: Hallucinate"]
-    R -->|"Swarm spell"| S1["1. Ingest + checkpoint"]
-    S1 --> S2["2. PAC2026 work order"]
-    S2 --> S3{"3. Pick tier"}
-    S3 --> T["Solo · Swarm · Zerg<br/>Superzerg · Supercook · Bake-Off"]
-    T --> S4["4. Deploy + cross-check"]
-    S4 --> S5["5. Verify + merge + tally"]
-    S5 --> OUT["Proof + shortfalls"]
+    R -->|"Swarm spell"| S["Ingest + PAC2026 work order"]
+    S --> T["Pick tier: Solo · Swarm · Zerg<br/>Superzerg · Supercook · Bake-Off"]
+    T --> V["Deploy + cross-check"]
+    V --> OUT["Verify + merge + tally + proof"]
 ```
 
 Local helpers: [scripts/swarm_plan.py](scripts/swarm_plan.py) previews the envelope; [scripts/tally.py](scripts/tally.py) reconciles real worker IDs. Multi-wave state lives in `.swarm/BOARD.md`, `LEDGER.md`, and `HANDOFF.md` ([references/swarm-state.md](references/swarm-state.md)).

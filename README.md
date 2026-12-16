@@ -66,12 +66,8 @@ git clone https://github.com/thijnperd/ZERG-IT.git .claude/skills/zerg-it
 
 `SKILL.md` strictly uses the **6 cross-vendor Agent Skills open-standard frontmatter fields** so `claude.ai` and the Anthropic Skills API never reject it with `Unexpected key(s)`.
 
-```bash
-git clone https://github.com/thijnperd/ZERG-IT.git
-cd ZERG-IT
-python3 scripts/package_zip.py
-# Outputs dist/zerg-it.zip -> upload via claude.ai -> Customize -> Skills -> Upload a skill
-```
+1. Download the repository ZIP from GitHub (**Code -> Download ZIP**) or zip `SKILL.md`, `LICENSE`, and `references/` into `zerg-it.zip`.
+2. Upload via **claude.ai -> Customize -> Skills -> Upload a skill**.
 
 ### 4. OpenAI Codex CLI / App
 
@@ -155,7 +151,7 @@ See [references/power-words.md](references/power-words.md) for all 28 stream spe
 | **Google Gemini** | Gemini 2.x / early 4 Argon | **Gemini 4 Neon / Hydrogen / Carbon / Live** & **Gemini 3.8 Flash**; explicit migration off **`gemini-4-argon` (deprecated Dec 15, 2026)**; `thinking_level` & sampling removal |
 | **xAI & Ecosystem** | Grok 4.6 | **Grok 4.7** (Sept 2026) & **4.6** (`prompt_cache_key`, Grok Build); **Nano Banana 3**, **Sora 2**, **PixVerse V7**, **Seedance 2.5**, **Lyria 4**, **Devin Outposts**, **UE5 / Roblox** roots & preview isolation |
 | **Templates & Patterns** | Templates A–N & Patterns 1–37 | Modernized A–N + **Template Z1–Z5** (Zerg Waves, Worker Briefs, Blind Bake-Offs, Playtest Ledger, Checkpoints) + **Patterns #38–42** (file collisions, 128-agent meltdown, slop multiplication, phantom progress, panic deletes) |
-| **Skill Packaging** | Top-level `version:` key in `SKILL.md` | Pure **6-key `agentskills.io` open-standard frontmatter** (`name`, `description`, `license`, `compatibility`, `metadata`) + offline validator, tests, CI, and 1-click `claude.ai` ZIP builder |
+| **Skill Packaging** | Top-level `version:` key in `SKILL.md` | Pure **6-key `agentskills.io` open-standard frontmatter** (`name`, `description`, `license`, `compatibility`, `metadata`) with zero executable scripts for clean security scans |
 
 ---
 
@@ -174,30 +170,14 @@ ZERG-IT/
 │   ├── templates.md                  # Templates A–N (Dec 2026) + Template Z1–Z5
 │   ├── power-words.md                # High-leverage Dec 2026 wording, stop-doing list & 28 spells
 │   └── patterns.md                   # 42 credit-killing and swarm-killing patterns
-├── evals/                            # Positive trigger & negative non-trigger test cases
-│   ├── zerg-feature-wave/
-│   ├── zerg-blind-bakeoff/
-│   ├── zerg-slop-translator/
-│   ├── zerg-xqc-voice-slop/
-│   ├── prompt-master-rewrite/
-│   ├── negative-small-typo/
-│   └── negative-plain-question/
-├── scripts/
-│   ├── validate_skill.py             # Stdlib-only open-spec & link validator
-│   └── package_zip.py                # Builds claude.ai-ready dist/zerg-it.zip
-├── tests/
-│   └── test_validate_skill.py        # Unit test suite
-└── .github/workflows/validate.yml    # CI validation on push and PR
-```
-
----
-
-## Validate & Test Locally
-
-```bash
-python3 scripts/validate_skill.py
-python3 -m unittest discover -s tests -v
-python3 scripts/package_zip.py
+└── evals/                            # Positive trigger & negative non-trigger test cases
+    ├── zerg-feature-wave/
+    ├── zerg-blind-bakeoff/
+    ├── zerg-slop-translator/
+    ├── zerg-xqc-voice-slop/
+    ├── prompt-master-rewrite/
+    ├── negative-small-typo/
+    └── negative-plain-question/
 ```
 
 ---

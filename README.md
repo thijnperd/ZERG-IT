@@ -86,6 +86,7 @@ These quotes are taken from public streams and posts. Dates, clip links, and con
 ## Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 35, "padding": 8}}}%%
 flowchart TD
     U["Prompt, voice slop, or spell"] --> R{"Mode Router"}
     R -->|"Prompt work"| B["Mode B: Prompt Master 2026"]

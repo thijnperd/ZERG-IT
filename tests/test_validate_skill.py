@@ -10,8 +10,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = REPO_ROOT / "scripts"
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
@@ -19,12 +19,12 @@ from package_zip import build_zip  # noqa: E402
 from validate_skill import validate_repo  # noqa: E402
 
 
-def _make_valid_copy(tmp_dir: Path) -> Path:
+def _make_valid_copy(tmp_dir: Path, ignore_extra: tuple[str, ...] = ()) -> Path:
     dest = tmp_dir / "repo"
     shutil.copytree(
         REPO_ROOT,
         dest,
-        ignore=shutil.ignore_patterns(".git", "__pycache__", "dist", "*.pyc"),
+        ignore=shutil.ignore_patterns(".git", "__pycache__", "dist", "*.pyc", *ignore_extra),
     )
     return dest
 
@@ -130,9 +130,7 @@ class ValidateSkillTests(unittest.TestCase):
 
     def test_rejects_missing_negative_evals(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            repo = _make_valid_copy(Path(tmp))
-            for neg in (repo / "evals").glob("negative-*"):
-                shutil.rmtree(neg)
+            repo = _make_valid_copy(Path(tmp), ignore_extra=("negative-*",))
             report = validate_repo(repo)
             self.assertTrue(any("negative-*" in m for m in report["evals/"]), report["evals/"])
 

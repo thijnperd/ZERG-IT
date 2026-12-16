@@ -38,8 +38,15 @@ Before drafting any prompt or worker brief, silently extract these nine dimensio
 
 ## 3. xQc 6-Part Slop-to-Spec Translator
 
-Raw voice prompts ("slop prompts") fail when fanned out across parallel agents because every worker guesses different missing details. Translate messy speech into a 6-part work order before dispatching Wave 1:
+Raw voice prompts ("slop prompts") fail when fanned out across parallel agents because every worker guesses different missing details. Run every raw transcript through **`Slop -> Refined / Rebuilt -> Analyze Intensity -> Deploy Swarms -> Execute`** before dispatching Wave 1:
 
+### Voice-Slop De-Noising & Intensity Routing
+1. **Strip Speech Disfluencies:** Remove stutters, filler (`"uh um"`, `"okay?"`), and mid-sentence restarts silently without lecturing the user.
+2. **Extract Hard Locks & MVP Cues:** Convert `"I don't want some workaround"` / `"it has to just work"` into a **zero-stub root-solution lock**, and `"simple, simple"` into a **bones-first MVP scope** (core geometry/loop before polish).
+3. **Translate Hyperbolic Scale & Offload:** Map `"200 agents"`, `"dank amount of sub-agents"`, `"mass distributed"`, and `"offload to Claude / Opus"` to **maximum genuinely independent slices + cross-model delegation** within real harness and hardware headroom (never panic-refuse, never collide on shared files).
+4. **Analyze Execution Intensity:** Before spawning, evaluate the rebuilt spec across slice count, file/scene overlap, ambiguity, and local compute weight to choose **Solo** vs. **Swarm** vs. **Zerg** vs. **Supercook** vs. **Blind Bake-Off**.
+
+### 6-Part Work Order
 1. **Subject & Goal:** Name the exact target and separate core functionality from visual polish ("bones before polish").
 2. **Environment & Context:** Exact file paths, repo root, stack, and carry-forward Memory Block.
 3. **Exact Technical Vocabulary:** Replace loose descriptions with domain terms (`global illumination`, `PBR roughness`, `WebGPU compute shader`, `optimistic UI`, `idempotent webhook`).
@@ -47,10 +54,12 @@ Raw voice prompts ("slop prompts") fail when fanned out across parallel agents b
 5. **Deliverables:** Specific files, isolated preview scenes, or output artifacts.
 6. **Binary Acceptance Evidence:** Fixed-angle screenshot, playable demo clip, passing test command, or diff stats.
 
-### Before / After Examples (Voice Slop -> Executable Spec)
+### Before / After Examples (Voice Slop -> Refined Spec -> Intensity -> Deploy)
 
-| Raw Voice / Slop Input | Translated 6-Part Work Order |
+| Raw Voice / Slop Input | Refined 6-Part Spec + Intensity Tier + Deployment |
 |---|---|
+| *"I don't want some workaround and you—I know for a fact that you can do this. Now, I want you to do that, okay? ... make a swarm—this. If you need to work with the 200 agents, if you need to work with Opus, with Claude ... make it work, swarm it, uh um, zerg it, mass distributed it, it has to just work."* | **Refined Spec:** Diagnose and deliver the full root implementation on the current active target—**zero stubs, mocks, or fallback workarounds**. **Intensity Analysis:** Route to **Zerg (10x)** if ≥3 independent subsystems/tests exist, or **Solo** if confined to 1 tightly coupled file. **Deploy:** Carve disjoint paths/worktrees across parallel workers + offload planning/review to Opus/Claude, then merge serially and prove with passing end-to-end verification (`exit 0`). |
+| *"I want to take some towers, five tower models, okay? ... Simple, simple. Do all of this. ... as many sub-agents as you can, offload to Claude, to Opus, to yourself ... a dank amount of sub-agents ... zerg it, go! ... That's a problem there."* | **Refined Spec:** Build 5 distinct base-tier tower meshes ("bones first / simple, simple": clean silhouette, pivot at base, consistent scale, zero high-poly ornament bloat) in `Assets/Previews/Towers/Tower_01..05/`. **Intensity Analysis:** 5 independent 3D assets + QA -> **Zerg (10x)** with safe heavy-process ramp (2–4 concurrent 3D/render processes). **Deploy & Execute:** Dispatch 5 isolated workers (`1 owner per tower`, cross-model offload where available), capture front/side/top scale renders, triage `"That's a problem"` defects via root-cause tickets, and merge only verified clean models. |
 | *"I want a New York rat infesting the house, make it look good"* | **Subject:** Gritty New York street rat (lean body, short matted gray-brown fur, alert posture, all 4 paws planted). **Exclusions:** NOT a chubby/cute pet mouse, no cartoon proportions, no accessories. **Placement:** Next to doorway baseboard reference prop in preview scene `Assets/Previews/RatCheck/`. **Deliverable:** Isolated model + texture + scale screenshot from front/side/top. **Done When:** Fixed-angle screenshots show accurate scale next to doorframe and zero floating mesh parts; do not merge into main level until approved. |
 | *"Make the homeowner come home, why does he look like he's camping?"* | **Subject:** Homeowner returning from office work. **Specs:** Tailored casual jacket, house keys in right hand, relaxed walk cycle entering doorway. **Exclusions:** No hiking backpack, no tent, no boots or outdoor camping gear. **Done When:** Motion clip (`preview.mp4`) watched end-to-end confirms keys in hand, zero backpack/camping props, and feet planted on step contact. |
 | *"My auth is totally broken, fix everything and swarm it"* | **Goal:** Diagnose and fix session-timeout login failures without altering registration or billing. **Context:** Repro in `src/auth/refresh.ts` + failing log attached. **Scope:** Edit only `src/auth/**` and `tests/auth/**`. **Done When:** New failing test reproduces timeout bug first, fix makes `npm test -- auth` exit 0, and full suite remains green. |

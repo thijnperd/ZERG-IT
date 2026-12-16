@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/zerg-it-banner.png" alt="ZERG IT" width="720" />
+</p>
+
 # ZERG IT
 
 **A single-skill December 2026 engine uniting xQc's 10x parallel AI sub-agent swarming with an upgraded December 2026 Prompt Master translator.**
@@ -26,16 +30,14 @@ Instead of shipping six fragmented skills or multiplying ambiguous prompts acros
 
 ```mermaid
 flowchart LR
-    U["Raw Prompt or Voice Slop"] --> G["Mode Router (SKILL.md)"]
+    U["1. Raw Prompt or Voice Slop"] --> G["Mode Router (SKILL.md)"]
     G -->|"Prompt Writing or Audit"| PM["Mode B: Prompt Master 2026"]
     PM --> OUT1["1 Copyable Block + Strategy Note"]
-    G -->|"Zerg Swarm or Bake-Off"| S1["Step 1: Survive First (Root + Git Baseline)"]
-    S1 --> S2["Step 2: 6-Part Slop-to-Spec Translator"]
-    S2 --> S3["Step 3: Carve Disjoint Slices + Roster"]
-    S3 -->|"Parallel Wave (PAC2026 Briefs)"| S4["Step 4: Zerg Workers / Worktrees"]
-    S4 -->|"go to war"| S5["Step 5: Blind Bake-Off Arena (Variant A..N)"]
-    S5 --> S6["Step 6: Serial Merge, QA Proof and Showroom"]
-    S4 --> S6
+    G -->|"Zerg Swarm or Bake-Off"| S1["Stage 1: Ingest Slop + Survive First"]
+    S1 --> S2["Stage 2: Refine & Rebuild (6-Part Spec)"]
+    S2 --> S3["Stage 3: Analyze Intensity (Solo / Swarm / Zerg / Supercook / Bake-Off)"]
+    S3 -->|"Parallel Wave (PAC2026 Briefs)"| S4["Stage 4: Deploy Disjoint Swarms"]
+    S4 --> S5["Stage 5: Execute, Serial Merge & Proof"]
 ```
 
 ---
@@ -107,7 +109,17 @@ spawn me in on the latest build — I'm going to narrate bugs out loud.
 Don't speak when I'm speaking; collect my notes, diagnose root causes, and dispatch fixes.
 ```
 
-### 4. Prompt Master 2026 Mode (Write, Fix, or Adapt Any Prompt)
+### 4. Raw xQc Voice-Slop Pipeline (`Slop -> Refine -> Analyze -> Deploy -> Execute`)
+
+```text
+I don't want some workaround, okay? I want five tower models, simple simple, do all of this.
+Swarm this like crazy—200 agents, a dank amount of sub-agents, offload to Claude, to Opus,
+mass distributed it, zerg it, go! It has to just work.
+```
+
+`ZERG IT` strips filler, locks `"no workaround"` + `"simple, simple"` (bones-first base meshes), analyzes intensity (routes to **Zerg** with 5 isolated asset slices + safe 2–4 local render ramp + cross-model offload), deploys disjoint worker briefs, and executes to verified scale renders.
+
+### 5. Prompt Master 2026 Mode (Write, Fix, or Adapt Any Prompt)
 
 ```text
 Fix this prompt for GPT-6.3 Astra in Codex:
@@ -118,17 +130,19 @@ Fix this prompt for GPT-6.3 Astra in Codex:
 
 | Spell | Action |
 |---|---|
-| `zerg it` / `swarm it` | Translate slop -> split disjoint slices -> launch parallel wave |
+| `zerg it` / `mass distributed` / `dank amount of sub-agents` | Translate slop -> analyze intensity -> max disjoint slices + cross-model offload |
+| `swarm it` | Split into disjoint slices (1 owner per file) -> launch parallel wave |
 | `swarm everything` | Standing order: swarm every non-trivial follow-up all session |
 | `go to war` / `variants` | Run blind bake-off (`Variant A..N`), hide authors until roll-call verdict |
-| `mega cook` / `token smashing` | Max parallel slices & variants with safe heavy-process ramp (2–4 start) |
-| `spawn me in` | Verify latest build -> stay quiet during narration -> fix root causes |
+| `supercook` / `mega cook` / `token smashing` | Max parallel slices, variants, & QA depth with safe heavy-process ramp (2–4 start) |
+| `no workarounds` / `it has to just work` | Lock zero-stub root implementation; forbid silent hacks or mocks |
+| `spawn me in` / `that's a problem` | Verify latest build -> silent capture during narration -> immediate root-cause fix |
 | `checkpoint` | Hold dispatches -> merge serially -> run QA/tests -> commit -> showroom |
 | `tell everyone to hold` / `freeze` | Soft pause active workers / lock new features (fixes only) |
 | `absolute cinema` / `garbage` | Freeze & breed winning variant / discard failed direction completely |
 | `never ...` / `hash that` | Broadcast permanent rule to all teams / revoke prior rule |
 
-See [references/power-words.md](references/power-words.md) for all 26 stream spells and modern December 2026 prompt phrasing.
+See [references/power-words.md](references/power-words.md) for all 28 stream spells and modern December 2026 prompt phrasing.
 
 ---
 
@@ -152,22 +166,26 @@ ZERG-IT/
 ├── SKILL.md                          # Core dual-mode orchestrator & Prompt Master skill
 ├── LICENSE                           # MIT License (with nidhinjs/prompt-master attribution)
 ├── README.md                         # Documentation & installation guide
+├── assets/
+│   └── zerg-it-banner.png            # README hero banner
 ├── references/                       # Progressive disclosure guides (1 level deep)
 │   ├── prompt-translator.md          # PAC2026, 9-dim extraction, 6-part Slop-to-Spec translator
 │   ├── model-routing-2026.md         # Dec 2026 rules for 35+ LLMs, IDEs, 3D, image & video tools
 │   ├── templates.md                  # Templates A–N (Dec 2026) + Template Z1–Z5
-│   ├── power-words.md                # High-leverage Dec 2026 wording, stop-doing list & 26 spells
+│   ├── power-words.md                # High-leverage Dec 2026 wording, stop-doing list & 28 spells
 │   └── patterns.md                   # 42 credit-killing and swarm-killing patterns
 ├── evals/                            # Positive trigger & negative non-trigger test cases
 │   ├── zerg-feature-wave/
 │   ├── zerg-blind-bakeoff/
 │   ├── zerg-slop-translator/
+│   ├── zerg-xqc-voice-slop/
 │   ├── prompt-master-rewrite/
 │   ├── negative-small-typo/
 │   └── negative-plain-question/
 ├── scripts/
 │   ├── validate_skill.py             # Stdlib-only open-spec & link validator
-│   ├── package_zip.py                # Builds claude.ai-ready dist/zerg-it.zip
+│   └── package_zip.py                # Builds claude.ai-ready dist/zerg-it.zip
+├── tests/
 │   └── test_validate_skill.py        # Unit test suite
 └── .github/workflows/validate.yml    # CI validation on push and PR
 ```
@@ -178,7 +196,7 @@ ZERG-IT/
 
 ```bash
 python3 scripts/validate_skill.py
-python3 -m unittest discover -s scripts -v
+python3 -m unittest discover -s tests -v
 python3 scripts/package_zip.py
 ```
 

@@ -89,8 +89,8 @@ These quotes are taken from public streams and posts. Dates, clip links, and con
 flowchart TD
     U["Prompt, voice slop, or spell"] --> R{"Mode Router"}
     R -->|"Prompt work"| B["Mode B: Prompt Master 2026"]
-    R -->|"Creative add"| C["Mode C: Hallucinate"]
     R -->|"Swarm spell"| S["Ingest + PAC2026 work order"]
+    R -->|"Creative add"| C["Mode C: Hallucinate"]
     S --> T["Pick tier: Solo · Swarm · Zerg<br/>Superzerg · Supercook · Bake-Off"]
     T --> V["Deploy + cross-check"]
     V --> OUT["Verify + merge + tally + proof"]

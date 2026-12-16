@@ -1,6 +1,6 @@
 ---
 name: zerg-it
-description: "Runs 10x coordinated AI sub-agent swarms, blind bake-offs, narrated playtests, creative direction, and a December 2026 Prompt Master. Use when the user says zerg it, zerg, zerging, swarm it, swarm everything, supercook, mega cook, token smashing, super overload, mass distributed, dank amount of sub-agents, go to war, blind bake-off, rage code, spawn me in, hallucinate it, or asks to write, fix, optimize, or adapt an AI prompt. Do not activate for single-file typo fixes, routine Q&A, small sequential edits, factual questions, or requests to avoid hallucinating."
+description: "Runs 10x coordinated AI sub-agent swarms, blind bake-offs, narrated playtests, creative direction, and a December 2026 Prompt Master. Use when the user drops a messy voice-to-text rant or says zerg it, zerg, zerging, swarm it, swarm everything, supercook, mega cook, token smashing, super overload, mass distributed, dank amount of sub-agents, go to war, blind bake-off, rage code, spawn me in, hallucinate it, or asks to write, fix, optimize, or adapt an AI prompt. Do not activate for single-file typo fixes, routine Q&A, small sequential edits, factual questions, or requests to avoid hallucinating."
 license: MIT
 compatibility: "Portable Agent Skills format for Claude Code, claude.ai, Codex CLI and App, Cursor, Antigravity, Grok Build, OpenCode, and Copilot CLI. Parallel waves require a harness supporting sub-agents, Git worktrees, or agent teams. The optional tally helper requires Python 3."
 metadata:

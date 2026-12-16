@@ -38,17 +38,18 @@ Use this reference to replace outdated prompting crutches with wording that meas
 
 ---
 
-## 3. Complete xQc Zerg Spellbook (28 Commands)
+## 3. Complete xQc Zerg Spellbook (29 Commands)
 
 | User Says | Mode / Meaning | Deterministic Orchestrator Action |
 |---|---|---|
-| `"zerg it"` / `"mass distributed"` / `"dank amount of sub-agents"` / `"200 agents"` / `"10x the efforts"` | 10x Parallel Swarm | Translate slop -> analyze intensity -> split into max genuinely independent slices + cross-model offload within safe harness/hardware limits -> serial merge & proof |
+| `"zerg it"` / `"zerg"` / `"zerging"` / `"mass distributed"` / `"dank amount of sub-agents"` / `"200 agents"` / `"10x the efforts"` | 10x Coordinated Swarm | Translate slop -> analyze intensity -> size one normal swarm (B workers) -> launch 10 groups × B workers with cross-checks and real handoffs -> tally actual returned worker IDs and report shortfalls honestly |
 | `"swarm it"` / `"swarm this"` | Parallel Swarm | Split into independent slices with 1 owner per file (or worktrees) and fan out in one wave |
 | `"swarm everything"` / `"ultra mode"` | Session Standing Order | Keep parallel swarming active for every non-trivial follow-up until explicitly turned off |
 | `"token smashing"` / `"not pinching pennies"` | Cost-Last Throughput | Prioritize speed, coverage, and parallel variants within safe local compute limits |
 | `"supercook"` / `"mega cook"` / `"super overload"` | Max Safe Throughput | More smaller slices + competing variants + deep automated/visual QA; ramp heavy local processes (2–4 start) to avoid PC crash |
 | `"no workarounds"` / `"it has to just work"` | Zero-Stub Root Lock | Forbid silent hacks, mocks, or downgraded shortcuts; deliver real root implementation or report exact blocker |
 | `"go to war"` / `"blind bake-off"` | Competing Variants | Identical brief to 2–5+ isolated workers; display `Variant A..N` hiding author/model until verdict |
+| `"hallucinate"` / `"hallucinate it"` | Creative Direction | Take creative latitude on the active task; invent a meaningful addition, keep facts and requirements grounded, integrate and test it, and distinguish your choices from the brief |
 | `"variants"` / `"give me options"` | Breadth Exploration | Return numbered visual/design options grouped cleanly so user can judge in one word |
 | `"let me cook"` | Dictation Capture | Listen and capture the full stream-of-consciousness idea before decomposing or editing |
 | `"let him cook"` | Hands-Off Running | Do not interrupt active workers until their current checkpoint or deliverable lands |

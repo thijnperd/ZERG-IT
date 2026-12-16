@@ -9,10 +9,11 @@
 > *"Swarm is cool, it's like some cool buzzword people use these days, these people are living in the past... When I say 'Zerg it', it means you are doing swarming times 10, so that you know that I mean business on token smashing."*
 > — **xQc**, December 13, 2026
 
-Instead of shipping six fragmented skills or multiplying ambiguous prompts across dozens of colliding workers, **ZERG IT** puts two tightly coupled systems inside one portable `SKILL.md`:
+Instead of shipping six fragmented skills or multiplying ambiguous prompts across dozens of colliding workers, **ZERG IT** puts three tightly coupled modes inside one portable `SKILL.md`:
 
-1. **Mode A — Zerg Swarm Orchestrator:** Translates raw voice or text intent into bounded worker contracts, fans out genuinely independent slices across parallel sub-agents or Git worktrees, runs blind head-to-head bake-offs (`"go to war"`), captures narrated playtests silently (`"spawn me in"`), and merges serially behind real verification proof.
+1. **Mode A — Zerg Swarm Orchestrator:** Translates raw voice or text intent into bounded worker contracts, sizes one normal swarm, scales it to **10 coordinated groups × normal swarm size**, fans out across parallel sub-agents or Git worktrees, runs blind head-to-head bake-offs (`"go to war"`), captures narrated playtests silently (`"spawn me in"`), tallies actual returned worker IDs, and merges serially behind real verification proof.
 2. **Mode B — Prompt Master 2026:** Rewrites, audits, decompiles, or creates load-bearing prompts for 35+ December 2026 models and tools (`Claude Fable 5.2`, `Opus 5.5`, `GPT-6.3 Astra`, `Codex`, `Gemini 4 Neon`, `Grok 4.7`, `Nano Banana 3`, `Sora 2`, `UE5`, `Roblox`, `Blender`) using PAC2026 attention architecture and modern non-deprecated API rules.
+3. **Mode C — Hallucinate Creative Direction:** Triggered by `hallucinate` or `hallucinate it`. Invents a meaningful addition beyond a loose brief, integrates and tests it in the real flow, and keeps facts, sources, tests, and user requirements grounded in evidence.
 
 ---
 
@@ -33,6 +34,8 @@ flowchart LR
     U["1. Raw Prompt or Voice Slop"] --> G["Mode Router (SKILL.md)"]
     G -->|"Prompt Writing or Audit"| PM["Mode B: Prompt Master 2026"]
     PM --> OUT1["1 Copyable Block + Strategy Note"]
+    G -->|"Creative Direction"| HC["Mode C: Hallucinate Creative Direction"]
+    HC --> OUT2["One Tested Addition + Clue + How to Try"]
     G -->|"Zerg Swarm or Bake-Off"| S1["Stage 1: Ingest Slop + Survive First"]
     S1 --> S2["Stage 2: Refine & Rebuild (6-Part Spec)"]
     S2 --> S3["Stage 3: Analyze Intensity (Solo / Swarm / Zerg / Supercook / Bake-Off)"]
@@ -44,7 +47,7 @@ flowchart LR
 
 ## Installation
 
-**Provenance and verification:** Install only from a reviewed local copy of this repository. Read `SKILL.md` and `references/` first, and pin your copy to a specific commit or release tag. This skill has no executable scripts and makes no network calls at runtime.
+**Provenance and verification:** Install only from a reviewed local copy of this repository. Read `SKILL.md` and `references/` first, and pin your copy to a specific commit or release tag. The only bundled script is the local-only tally helper `scripts/tally.py`, which reads command-line worker IDs and prints counts; it makes no network calls. The skill itself makes no network calls at runtime.
 
 ### 1. Open Skills CLI (Recommended — Claude Code, Codex, Cursor, OpenCode, Copilot)
 
@@ -74,7 +77,7 @@ Copy or symlink the reviewed repository folder into a Claude Code skills directo
 
 `SKILL.md` strictly uses the **6 cross-vendor Agent Skills open-standard frontmatter fields** so `claude.ai` and the Anthropic Skills API never reject it with `Unexpected key(s)`.
 
-1. Zip `SKILL.md`, `LICENSE`, and `references/` from your reviewed local copy into `zerg-it.zip`.
+1. Zip `SKILL.md`, `LICENSE`, `references/`, and optionally `scripts/` from your reviewed local copy into `zerg-it.zip`.
 2. Upload via **claude.ai -> Customize -> Skills -> Upload a skill**.
 
 ### 4. OpenAI Codex CLI / App
@@ -90,12 +93,14 @@ Copy or symlink the reviewed repository folder into `.agents/skills/zerg-it` (wo
 
 ## Usage Examples
 
-### 1. Zerg Wave (10x Parallel Feature Build)
+### 1. Zerg Wave (10x Coordinated Parallel Feature Build)
 
 ```text
 zerg it: build a player leaderboard, daily login rewards, shop UI, and end-to-end tests.
 Bones first, no unrequested auth, verify everything passes before merging.
 ```
+
+`ZERG IT` sizes one normal swarm first (for example, 3 workers per group), then launches **10 groups × 3 = 30 workers** with cross-checks, real handoffs, and a final tally of actual returned worker IDs.
 
 ### 2. Blind Bake-Off ("Go to War")
 
@@ -128,12 +133,21 @@ Fix this prompt for GPT-6.3 Astra in Codex:
 "fix my auth bug, think step by step, set temperature 0.2 and pro mode"
 ```
 
+### 6. Hallucinate Creative Direction ("Hallucinate It")
+
+```text
+My fishing game works. Nobody stays for a second cast. Hallucinate it. Keep the one-button controls.
+```
+
+`ZERG IT` Mode C uses project clues to invent a meaningful addition, builds and tests it inside the real flow, and reports the clue that inspired it. Facts, sources, and your requirements stay grounded. Use "ideas only" for a pitch without edits.
+
 ### Quick Spellbook
 
 | Spell | Action |
 |---|---|
-| `zerg it` / `mass distributed` / `dank amount of sub-agents` | Translate slop -> analyze intensity -> max disjoint slices + cross-model offload |
+| `zerg it` / `zerg` / `zerging` / `mass distributed` / `dank amount of sub-agents` | Size one normal swarm -> launch 10 groups × B workers -> tally actual returns honestly |
 | `swarm it` | Split into disjoint slices (1 owner per file) -> launch parallel wave |
+| `hallucinate` / `hallucinate it` | Invent a meaningful addition, keep evidence grounded, integrate and test it |
 | `swarm everything` | Standing order: swarm every non-trivial follow-up all session |
 | `go to war` / `variants` | Run blind bake-off (`Variant A..N`), hide authors until roll-call verdict |
 | `supercook` / `mega cook` / `token smashing` | Max parallel slices, variants, & QA depth with safe heavy-process ramp (2–4 start) |
@@ -144,7 +158,7 @@ Fix this prompt for GPT-6.3 Astra in Codex:
 | `absolute cinema` / `garbage` | Freeze & breed winning variant / discard failed direction completely |
 | `never ...` / `hash that` | Broadcast permanent rule to all teams / revoke prior rule |
 
-See [references/power-words.md](references/power-words.md) for all 28 stream spells and modern December 2026 prompt phrasing.
+See [references/power-words.md](references/power-words.md) for all 29 stream spells and modern December 2026 prompt phrasing.
 
 ---
 
@@ -156,8 +170,9 @@ See [references/power-words.md](references/power-words.md) for all 28 stream spe
 | **OpenAI & Codex** | Early GPT-6 / GPT-5.6 | Full **GPT-6.3 Astra** (Dec 11, 2026): 1.05M API / 272K Codex defaults, breaking removal of `reasoning.mode: "pro"` and `service_tier: "ultrafast"`, **Persistent `∞` mode** gated by automated verification, native `input_audio` & `video_read` self-watch QA, `AGENTS.md` rule pruning, **GPT-6.2 Sol**, **GPT-6.1 Terra / OpenAI Skydive** (Dec 14) |
 | **Google Gemini** | Gemini 2.x / early 4 Argon | **Gemini 4 Neon / Hydrogen / Carbon / Live** & **Gemini 3.8 Flash**; explicit migration off **`gemini-4-argon` (deprecated Dec 15, 2026)**; `thinking_level` & sampling removal |
 | **xAI & Ecosystem** | Grok 4.6 | **Grok 4.7** (Sept 2026) & **4.6** (`prompt_cache_key`, Grok Build); **Nano Banana 3**, **Sora 2**, **PixVerse V7**, **Seedance 2.5**, **Lyria 4**, **Devin Outposts**, **UE5 / Roblox** roots & preview isolation |
-| **Templates & Patterns** | Templates A–N & Patterns 1–37 | Modernized A–N + **Template Z1–Z5** (Zerg Waves, Worker Briefs, Blind Bake-Offs, Playtest Ledger, Checkpoints) + **Patterns #38–42** (file collisions, 128-agent meltdown, slop multiplication, phantom progress, panic deletes) |
-| **Skill Packaging** | Top-level `version:` key in `SKILL.md` | Pure **6-key `agentskills.io` open-standard frontmatter** (`name`, `description`, `license`, `compatibility`, `metadata`) with zero executable scripts for clean security scans |
+| **Templates & Patterns** | Templates A–N & Patterns 1–37 | Modernized A–N + **Template Z1–Z6** (Zerg Waves, Worker Briefs, Blind Bake-Offs, Playtest Ledger, Checkpoints, 10× Tally) + **Patterns #38–42** (file collisions, 128-agent meltdown, slop multiplication, phantom progress, panic deletes) |
+| **Swarm Coordination & Verification** | Generic subagent swarm notes | Explicit **10 groups × B workers = 10B distinct workers** math, lead in zero slots, cross-checked handoffs, deterministic `scripts/tally.py` counts, honest `10× swarm incomplete` reporting, and **Hallucinate** creative direction |
+| **Skill Packaging** | Top-level `version:` key in `SKILL.md` | Pure **6-key `agentskills.io` open-standard frontmatter** (`name`, `description`, `license`, `compatibility`, `metadata`), optional local-only Python tally helper, Codex metadata (`agents/openai.yaml`), and direct routing files (`AGENTS.md`, `CLAUDE.md`) |
 
 ---
 
@@ -165,25 +180,36 @@ See [references/power-words.md](references/power-words.md) for all 28 stream spe
 
 ```text
 ZERG-IT/
-├── SKILL.md                          # Core dual-mode orchestrator & Prompt Master skill
-├── LICENSE                           # MIT License (with nidhinjs/prompt-master attribution)
-├── README.md                         # Documentation & installation guide
+├── SKILL.md                          # Core three-mode orchestrator, creative direction & Prompt Master
+├── LICENSE                           # MIT License (with nidhinjs/prompt-master and xqc-skills attribution)
+├── README.md                         # Documentation & local-only installation guide
+├── AGENTS.md / CLAUDE.md             # Optional direct plain-language trigger routing
+├── agents/openai.yaml                # Optional Codex display metadata
 ├── assets/
 │   └── zerg-it-banner.png            # README hero banner
+├── docs/
+│   └── claude-skill-best-practices.md # Cited research used for this update
 ├── references/                       # Progressive disclosure guides (1 level deep)
 │   ├── prompt-translator.md          # PAC2026, 9-dim extraction, 6-part Slop-to-Spec translator
 │   ├── model-routing-2026.md         # Dec 2026 rules for 35+ LLMs, IDEs, 3D, image & video tools
-│   ├── templates.md                  # Templates A–N (Dec 2026) + Template Z1–Z5
-│   ├── power-words.md                # High-leverage Dec 2026 wording, stop-doing list & 28 spells
+│   ├── templates.md                  # Templates A–N (Dec 2026) + Template Z1–Z6
+│   ├── power-words.md                # High-leverage Dec 2026 wording, stop-doing list & 29 spells
 │   └── patterns.md                   # 42 credit-killing and swarm-killing patterns
+├── scripts/
+│   └── tally.py                      # Local-only deterministic worker-count helper
+├── tests/
+│   └── test_tally.py                 # Unit tests for the tally helper
 └── evals/                            # Positive trigger & negative non-trigger test cases
     ├── zerg-feature-wave/
+    ├── zerg-coordinated-ten-x/
     ├── zerg-blind-bakeoff/
     ├── zerg-slop-translator/
     ├── zerg-xqc-voice-slop/
+    ├── hallucinate-creative/
     ├── prompt-master-rewrite/
     ├── negative-small-typo/
-    └── negative-plain-question/
+    ├── negative-plain-question/
+    └── negative-hallucinate-factual/
 ```
 
 ---
@@ -193,3 +219,4 @@ ZERG-IT/
 - **MIT License** — see [LICENSE](LICENSE).
 - Inspired by Félix **"xQc"** Lengyel's December 2026 AI vibecoding streams, OpenAI Codex lead Thibault Sottiaux's sub-agent swarming sessions, and Lauren **"Potto"** Tan's game-engineering guidance.
 - Incorporates and upgrades prompt engineering architecture, diagnostic patterns, and templates adapted from [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) (MIT License, Copyright (c) 2026 Nidhin Joseph Nelson).
+- Incorporates swarm coordination and tally mechanics, creative-direction workflow, and optional host metadata adapted from [sennett-lau/xqc-skills](https://github.com/sennett-lau/xqc-skills) (MIT License, Copyright (c) 2026 sennett-lau).

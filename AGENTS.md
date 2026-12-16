@@ -1,0 +1,7 @@
+## ZERG IT
+
+When the user says **zerg it**, **zerg**, **zerging**, **swarm it**, or another ZERG IT swarm trigger as a task instruction or follow-up, load and follow the installed `zerg-it` skill before starting work. Match the trigger regardless of capitalization or punctuation. Skip quoted examples, definitions, and game lore. If the skill is missing, say so. Never count solo work as a swarm, and report shortfalls honestly.
+
+When the user says **hallucinate** or **hallucinate it** as a creative instruction, load and follow the `zerg-it` skill in **Mode C (Hallucinate Creative Direction)**. A follow-up applies to the active task. Skip questions about hallucination, quoted examples, factual questions, and requests to avoid making things up.
+
+When the user asks to write, fix, optimize, or adapt a prompt, load the `zerg-it` skill in **Mode B (Prompt Master 2026)**. If Zerg and Hallucinate are both requested, use Hallucinate for creative direction and Zerg for the coordinated 10× swarm.

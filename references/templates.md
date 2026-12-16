@@ -18,7 +18,7 @@ Select silently in Mode B or Mode A — never leak internal framework names to t
 | **L** | Prompt Decompiler | Breaking down, adapting, simplifying, or splitting existing prompts |
 | **M** | Current Claude Task Brief | Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Claude Code |
 | **N** | OpenAI / Codex Task Brief | GPT-6.3 Astra, 6.2 Sol, Codex Persistent `/goal`, Skydive, Self-Audit |
-| **Z** | Zerg Wave & Bake-Off Arena | Multi-agent swarms (Z1–Z5): waves, worker briefs, blind bake-offs, playtest, checkpoints |
+| **Z** | Zerg Wave & Bake-Off Arena | Multi-agent swarms (Z1–Z6): waves, worker briefs, blind bake-offs, playtest, checkpoints, 10× tally |
 
 ---
 
@@ -336,4 +336,22 @@ Reply with a verdict per variant: `KEEP & BREED` ("absolute cinema") | `TWEAK (<
 
 - **Merged & Verified Cleanly On:** `[branch / test command / exit 0]`
 - **Unresolved / Next Wave:** [1-line items or "None"]
+```
+
+### Z6 — 10× Coordinated Swarm Plan & Tally
+```markdown
+## 10× Swarm Plan — [Task Name]
+- **Normal swarm size (B):** [stated or derived team size; at least 2 distinct workers]
+- **Target:** 10 groups × B workers = 10B distinct workers (lead = 0 worker slots)
+- **Trigger Handling:** [zerg / zerging as task instruction or follow-up; repeat triggers keep the original target]
+
+| Group | Distinct Objective | Worker Roles | Owned Paths / Worktree | Status | Returned Host IDs |
+|---|---|---|---|---|---|
+| 01 | [Objective 1] | [Role A + Role B + Role C] | `[path]` | RUNNING | [IDs] |
+| ... | ... | ... | ... | ... | ... |
+| 10 | [Objective 10] | [Role A + Role B + Role C] | `[path]` | WAITING | [IDs] |
+
+- **Tally command:** `python3 scripts/tally.py B --checked <ids...> --pending <ids...>`
+- **Tally output:** `X/10 groups · Y/10B workers delivered · 10× swarm complete | incomplete`
+- **Shortfall / Limits:** [user or host limits, unfilled slots, reason if incomplete]
 ```

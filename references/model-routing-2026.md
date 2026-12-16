@@ -57,7 +57,7 @@ Updated for **December 16, 2026**. Always separate **prompt text** from **API/ha
 
 ### xAI / SpaceXAI (Grok 4.7, Grok 4.6)
 - **Models:** `grok-4.7` (Sept 2026, 2.1T, 500K context, $2/$6; supported in Grok Build, Cursor, API) and `grok-4.6` (500K context, `low`/`medium`/`high`/`xhigh` reasoning; cannot disable reasoning). Note: Grok 5 has not shipped as of December 16, 2026.
-- **Prompting & Caching:** Structure as `Goal / Context / Constraints / Tools & Permissions / Done`. Explicitly require Web Search or X Search + citations for realtime claims. Use `prompt_cache_key` (Responses) or `x-grok-conv-id` (Chat Completions) and keep stable instructions at the front.
+- **Prompting & Caching:** Structure as `Goal / Context / Constraints / Tools & Permissions / Done`. For realtime claims, tell Grok in the prompt to use its own Web Search or X Search tools and cite sources. Use `prompt_cache_key` (Responses) or `x-grok-conv-id` (Chat Completions) and keep stable instructions at the front.
 
 ### Open-Weight & Reasoning Models (Dec 2026)
 - **Qwen4 Max / Qwen3:** Detect thinking vs non-thinking mode; in thinking mode treat like `o3` (lean goal + format, zero CoT); in Qwen 2.5/non-thinking instruct use explicit roles and JSON schemas.

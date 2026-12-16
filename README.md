@@ -44,41 +44,47 @@ flowchart LR
 
 ## Installation
 
+**Provenance and verification:** Install only from a reviewed local copy of this repository. Read `SKILL.md` and `references/` first, and pin your copy to a specific commit or release tag. This skill has no executable scripts and makes no network calls at runtime.
+
 ### 1. Open Skills CLI (Recommended — Claude Code, Codex, Cursor, OpenCode, Copilot)
 
+From the parent folder of your reviewed local copy:
+
 ```bash
-npx skills add thijnperd/ZERG-IT
+# Project-scoped (default)
+npx skills add ./ZERG-IT
+
+# Global across all repositories
+npx skills add ./ZERG-IT -g
 ```
 
-Add `-g` to install globally across all repositories.
+### 2. Claude Code (Manual Copy)
 
-### 2. Claude Code (Manual Clone)
+Copy or symlink the reviewed repository folder into a Claude Code skills directory:
 
 ```bash
 # Personal (all projects)
-git clone https://github.com/thijnperd/ZERG-IT.git ~/.claude/skills/zerg-it
+~/.claude/skills/zerg-it
 
-# Or project-scoped (shared with team in repo)
-git clone https://github.com/thijnperd/ZERG-IT.git .claude/skills/zerg-it
+# Project-scoped (shared with team in repo)
+.claude/skills/zerg-it
 ```
 
 ### 3. claude.ai (Web / Desktop ZIP Upload)
 
 `SKILL.md` strictly uses the **6 cross-vendor Agent Skills open-standard frontmatter fields** so `claude.ai` and the Anthropic Skills API never reject it with `Unexpected key(s)`.
 
-1. Download the repository ZIP from GitHub (**Code -> Download ZIP**) or zip `SKILL.md`, `LICENSE`, and `references/` into `zerg-it.zip`.
+1. Zip `SKILL.md`, `LICENSE`, and `references/` from your reviewed local copy into `zerg-it.zip`.
 2. Upload via **claude.ai -> Customize -> Skills -> Upload a skill**.
 
 ### 4. OpenAI Codex CLI / App
 
-```bash
-git clone https://github.com/thijnperd/ZERG-IT.git ~/.agents/skills/zerg-it
-# Invoke explicitly with $zerg-it or naturally via trigger phrases
-```
+Copy or symlink the reviewed repository folder to `~/.agents/skills/zerg-it`.
+Invoke explicitly with `$zerg-it` or naturally via trigger phrases.
 
 ### 5. Cursor, Antigravity, and Grok Build
 
-- **Cursor / Antigravity / Grok Build:** Copy or symlink the repo folder into `.agents/skills/zerg-it` (workspace) or `~/.agents/skills/zerg-it` / `~/.gemini/config/skills/zerg-it` (global), or install via `npx skills add thijnperd/ZERG-IT`.
+Copy or symlink the reviewed repository folder into `.agents/skills/zerg-it` (workspace) or `~/.agents/skills/zerg-it` / `~/.gemini/config/skills/zerg-it` (global).
 
 ---
 
